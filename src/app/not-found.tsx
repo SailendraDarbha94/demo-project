@@ -7,9 +7,9 @@ export default function NotFound() {
         <Eyebrow>Page not found</Eyebrow>
         <SectionTitle>We could not find that page</SectionTitle>
         <p className="max-w-md text-base leading-[1.55] text-muted">
-          The link may be old, or the program may have moved.
+          The link may be old, or the page may have moved.
         </p>
-        <ButtonLink href="/#programs">Explore programs</ButtonLink>
+        <ButtonLink href="/programs">Explore Our Programs</ButtonLink>
       </Container>
     </section>
   );

@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { navLinks } from "@/lib/content";
+import { navLinks, site } from "@/lib/content";
 import { CloseIcon, MenuIcon } from "./icons";
-import { EnrolButton } from "./ui";
+import { isCurrentPage } from "./nav-links";
+import { ButtonLink, cn } from "./ui";
 
-/** Round menu button from the mobile mockup, with a drop-down panel of the nav links. */
+/** Round menu button on phones and tablets, with a drop-down panel of the nav links. */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -40,19 +43,32 @@ export function MobileMenu() {
           className="absolute inset-x-5 top-full mt-1 rounded-[18px] border border-line bg-white p-3 shadow-float md:inset-x-10"
         >
           <ul>
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-cream"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrentPage(pathname, link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={current ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "block rounded-xl px-3 py-3 text-base font-medium hover:bg-cream",
+                      current ? "text-brand" : "text-ink",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <EnrolButton className="mt-2 w-full" />
+          <ButtonLink
+            href={site.contactHref}
+            onClick={() => setOpen(false)}
+            className="mt-2 w-full"
+          >
+            Request a Program
+          </ButtonLink>
         </nav>
       )}
     </div>

@@ -1,19 +1,16 @@
-import { About } from "@/components/home/about";
-import { CallToAction } from "@/components/home/cta";
+import { CallToAction } from "@/components/call-to-action";
+import { Audiences } from "@/components/home/audiences";
+import { Founder } from "@/components/home/founder";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { ProgramsSection } from "@/components/home/programs-section";
-import { Testimonials } from "@/components/home/testimonials";
+import { callsToAction } from "@/lib/content";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <ProgramsSection />
-      <HowItWorks />
-      <About />
-      <Testimonials />
-      <CallToAction />
+      <Audiences />
+      <Founder />
+      <CallToAction {...callsToAction.home} flush />
     </>
   );
 }
