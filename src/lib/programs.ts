@@ -1,82 +1,86 @@
-import type { Tone } from "./content";
-
 /**
- * Program catalogue.
+ * The programs, grouped by who they are for.
  *
- * Every value in [square brackets] is placeholder copy from the Figma mockup.
- * Replace the three entries below with the real programs: each one gets a
- * card on the home page and its own page at /programs/<slug>.
+ * Each group is one card on the Programs page. Its `id` is also what the
+ * card's "Request this program" link passes to the enquiry form, so the
+ * form opens with that audience already chosen.
  */
 
-export type Program = {
-  slug: string;
-  name: string;
-  category: string;
-  /** Colour of the image placeholder until a real image is added. */
-  tone: Tone;
-  summary: string;
-  description: string;
-  duration: string;
-  format: string;
-  nextBatch: string;
-  language: string;
-  fee: string;
-  /** Optional Classplus link for this program. Falls back to `site.enrolUrl`. */
-  enrolUrl?: string;
-  includes: string[];
-  outcomes: string[];
-  modules: { title: string; sessions: string; topics: string }[];
-  audiences: string[];
+export type ProgramGroup = {
+  id: string;
+  audience: string;
+  topics: readonly string[];
 };
 
-function placeholderProgram(n: number, tone: Tone): Program {
-  return {
-    slug: `program-${n}`,
-    name: `[Program name ${n}]`,
-    category: `[Category ${n}]`,
-    tone,
-    summary: "[Two-line summary of what this program covers and who it is for.]",
-    description:
-      "[Two or three lines describing the program: the problem it solves, who it is for and the result they can expect.]",
-    duration: "[0 weeks]",
-    format: "[Live online]",
-    nextBatch: "[Date]",
-    language: "[Language]",
-    fee: "[₹ 0,000]",
-    includes: [
-      "[Number of live sessions]",
-      "[Materials or recordings included]",
-      "[Certificate or outcome]",
-      "[Support: group, Q&A, follow-up]",
+export const programGroups: readonly ProgramGroup[] = [
+  {
+    id: "class-10",
+    audience: "Class 10",
+    topics: [
+      "Career Guidance: Future Focus",
+      "Personality Development for Youth",
+      "Time Management",
     ],
-    outcomes: [1, 2, 3, 4].map(
-      (i) => `[Outcome ${i}: a skill or result participants walk away with]`,
-    ),
-    modules: [1, 2, 3, 4].map(() => ({
-      title: "[Module title]",
-      sessions: "[0 sessions]",
-      topics: "[Topics covered in this module.]",
-    })),
-    audiences: [
-      "[Audience 1: who benefits most from this program]",
-      "[Audience 2]",
-      "[Audience 3]",
+  },
+  {
+    id: "class-12",
+    audience: "Class 12",
+    topics: [
+      "Career Guidance: Future Focus",
+      "Degree vs Skill",
+      "Staying Consistent When Motivation Fails",
     ],
-  };
-}
-
-export const programs: Program[] = [
-  placeholderProgram(1, "brand"),
-  placeholderProgram(2, "accent"),
-  placeholderProgram(3, "blush"),
+  },
+  {
+    id: "puc",
+    audience: "PUC",
+    topics: [
+      "Mind Mapping: Build a Consistent Study Schedule",
+      "Mindful Youth: Building Resilience, Handling Failure and Rejection",
+      "Time Management",
+    ],
+  },
+  {
+    id: "graduates",
+    audience: "Degree & Graduates",
+    topics: [
+      "Communicate to Lead: Skills for Today's Youth",
+      "Degree vs Skill",
+      "Ethics and Integrity",
+      "Soft Skills: Communication, Behavioural Skills and Interview Skills",
+    ],
+  },
+  {
+    id: "professionals",
+    audience: "Professionals",
+    topics: [
+      "From Good to Great: Enhancing Efficiency at Work",
+      "Ethics and Integrity",
+      "Holistic Development for CSR Teams",
+      "Women's Leadership Program",
+      "Sales Training Program",
+      "Soft Skills: Communication, Behavioural Skills and Interview Skills",
+      "POSH Training: Prevention of Sexual Harassment at the Workplace",
+      "Soft Skills for the Modern Workplace",
+    ],
+  },
+  {
+    id: "teachers",
+    audience: "Teachers",
+    topics: [
+      "Emotional and Stress Management for Teachers",
+      "Other topics customised for your staff on request",
+    ],
+  },
 ];
 
-export const categories = Array.from(new Set(programs.map((p) => p.category)));
+/** Choices in the enquiry form's "Audience" menu: one per group, plus a catch-all. */
+export const audienceOptions: readonly { value: string; label: string }[] = [
+  ...programGroups.map((group) => ({ value: group.id, label: group.audience })),
+  { value: "other", label: "Other / mixed group" },
+];
 
-export function getProgram(slug: string): Program | undefined {
-  return programs.find((p) => p.slug === slug);
-}
-
-export function programHref(program: Pick<Program, "slug">): string {
-  return `/programs/${program.slug}`;
+/** Link to the enquiry form with this group's audience already chosen. */
+export function requestHref(group: ProgramGroup) {
+  return `/contact?audience=${group.id}#enquiry`;
 }

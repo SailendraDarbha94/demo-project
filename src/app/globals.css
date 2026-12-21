@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens from the Figma mockup ("Dr. Vijayalaxmi – Programs website mockup"). */
+/* Design tokens, carried over from the original Figma mockup. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -19,13 +19,10 @@
   --color-accent-ink: #8a5a0b;
   --color-line: #e7dfd2;
   --color-sand: #f1e9dc;
-  --color-blush: #f3ddd3;
   --color-mist: #a9b8b6;
-  --color-dot: #d5ccbc;
   --color-online: #2fa36b;
 
   --shadow-float: 0 12px 32px rgb(23 43 41 / 0.12);
-  --shadow-bar: 0 -8px 24px rgb(23 43 41 / 0.08);
 
   /*
     The mockup uses Figma's "auto" line height (about 1.21 for Inter) for
@@ -52,7 +49,7 @@
     }
   }
 
-  /* The +/chevron icons replace the browser's disclosure triangle. */
+  /* The + icon replaces the browser's disclosure triangle. */
   summary {
     list-style: none;
     cursor: pointer;
@@ -64,12 +61,5 @@
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
-  }
-}
-
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
   }
 }

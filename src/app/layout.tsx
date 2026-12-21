@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { site } from "@/lib/content";
+import { hero, site } from "@/lib/content";
 import "./globals.css";
 
-// Inter for body text. "latin-ext" carries the ₹ sign used in fees.
+// Inter for body text.
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
 });
 
-// Fraunces for headings, with its optical-size axis so large titles match the mockup.
+// Fraunces for headings, with its optical-size axis so large titles keep their shape.
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
@@ -20,10 +20,10 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} – Programs`,
+    default: `${site.name} – ${hero.title}`,
     template: `%s – ${site.name}`,
   },
-  description: `Programs by ${site.name} to help you learn, grow and thrive.`,
+  description: site.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
